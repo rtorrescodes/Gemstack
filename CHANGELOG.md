@@ -19,6 +19,11 @@ Gemstack 2.1.0 closes the gap between specification and implementation with pre-
 - **Zero-Bundle Ecosystem Advisories (`src/commands/doctor.js`, `01-gemstack-core.md`)**:
   - `gemstack doctor` checks for fresh **Graft** context maps (`graft/` or `.graft/`), **Trivy** reports (`.gemstack/security-report.json`), and **CSO/ECC** audits (`docs/security/latest-security-audit.md`), reminding developers to keep local Graft, Trivy, and ECC updated.
 
+## [v2.0.4] - 2026-12-14
+
+### 4-Phase CSO Audit & Expanded AppSec Rules
+- Upgraded `gemstack-cso` to a 4-phase read-only-until-approval workflow and expanded `03-gemstack-security.md` with Mass Assignment, server-side pricing/coupons, OTP brute-force, Git history secrets, and AI Agent Prompt Injection controls.
+
 ## [v2.0.3] - 2026-09-27
 
 ### Context Budgeting & Task Locality

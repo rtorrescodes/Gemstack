@@ -1,5 +1,22 @@
 # Gemstack Release Notes
 
+# Gemstack v2.1.0 — Clarify/Analyze Gates, Stack Presets & Zero-Bundle Ecosystem Advisories
+
+## Highlights
+- **`/clarify` & `/analyze` (`/checklist`)**: Pre-plan ambiguity resolution and pre-code cross-artifact consistency gates (`spec.md` ↔ `plan.md` ↔ `tasks.md` ↔ constitution/security).
+- **Stack Presets (`--preset`)**: Lightweight stack guardrails (`nextjs-supabase`, `node-api`, `python-fastapi`) via `gemstack init --preset <name>` and `--list-presets`.
+- **Zero-Bundle Advisories (`gemstack doctor`)**: Read-only freshness and presence checks for **Graft** (`graft/` / `.graft/`), **Trivy** (`.gemstack/security-report.json`), and **ECC** (`docs/security/latest-security-audit.md`).
+
+---
+
+# Gemstack v2.0.4 — 4-Phase CSO Security Audit & Expanded AppSec Rules
+
+## Highlights
+- **4-Phase `/cso` Protocol**: Strictly read-only Phases 1–3 (no app execution, no exploit runs, no printing secret values, mandatory stop before patching) + Phase 4 minimal one-by-one fixes with unit tests.
+- **Expanded AppSec Rules (`03-gemstack-security.md`)**: Mass Assignment, server-side pricing/quantities/coupons, OTP/login brute-force limits, Git history secret checks, and AI Agent Prompt Injection / least privilege.
+
+---
+
 # Gemstack v2.0.3 — Context Budgeting & Task Locality
 
 ## Highlights
