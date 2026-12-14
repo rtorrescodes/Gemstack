@@ -60,10 +60,11 @@ describe('Gemstack v2.0.3: Context Budgeting, Task Locality & Freshness Engine',
     };
     fs.writeFileSync(path.join(tempDir, '.gemstack', 'state.json'), JSON.stringify(legacyState, null, 2), 'utf8');
 
+    const expectedFw = require('../package.json').version;
     const loaded = readState(tempDir);
     assert.strictEqual(loaded.schemaVersion, '0.3.0', 'schemaVersion must be 0.3.0');
     assert.strictEqual(loaded.version, '0.3.0', 'compatibility version alias must be 0.3.0');
-    assert.strictEqual(loaded.frameworkVersion, '2.0.3', 'frameworkVersion must be 2.0.3');
+    assert.strictEqual(loaded.frameworkVersion, expectedFw, `frameworkVersion must be ${expectedFw}`);
     assert.strictEqual(loaded.activeMilestone, 'MVP-38', 'Inferred activeMilestone from active_spec');
     assert.strictEqual(loaded.current_phase, 'implementation');
     assert.strictEqual(loaded.blocked, false);
@@ -72,7 +73,7 @@ describe('Gemstack v2.0.3: Context Budgeting, Task Locality & Freshness Engine',
     writeStateAtomic(tempDir, loaded);
     const rawWritten = JSON.parse(fs.readFileSync(path.join(tempDir, '.gemstack', 'state.json'), 'utf8'));
     assert.strictEqual(rawWritten.schemaVersion, '0.3.0');
-    assert.strictEqual(rawWritten.frameworkVersion, '2.0.3');
+    assert.strictEqual(rawWritten.frameworkVersion, expectedFw);
   });
 
   test('Task capsule generation, state machine, and dependency freshness', () => {

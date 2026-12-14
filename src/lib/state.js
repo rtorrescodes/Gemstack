@@ -1,5 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
+const FRAMEWORK_VERSION = require('../../package.json').version;
 
 /**
  * Reads .gemstack/state.json with legacy fallback defaults.
@@ -21,7 +22,7 @@ function readState(rootPath) {
     return {
       schemaVersion: '0.3.0',
       version: '0.3.0',
-      frameworkVersion: '2.0.3',
+      frameworkVersion: FRAMEWORK_VERSION,
       current_phase: null,
       status: null,
       stop_reason: null,
@@ -56,7 +57,7 @@ function readState(rootPath) {
     return {
       schemaVersion: '0.3.0',
       version: '0.3.0',
-      frameworkVersion: '2.0.3',
+      frameworkVersion: FRAMEWORK_VERSION,
       current_phase: cleanParsed.current_phase ?? null,
       status: cleanParsed.status ?? null,
       stop_reason: cleanParsed.stop_reason ?? null,
@@ -74,7 +75,7 @@ function readState(rootPath) {
       ...cleanParsed, // preserve any extra operational fields (excluding findings / accepted_exceptions)
       schemaVersion: '0.3.0',
       version: '0.3.0',
-      frameworkVersion: '2.0.3'
+      frameworkVersion: FRAMEWORK_VERSION
     };
   } catch (err) {
     throw new Error(`Failed to parse .gemstack/state.json: ${err.message}`);
@@ -131,7 +132,7 @@ function writeStateAtomic(rootPath, stateObj) {
   const { findings, accepted_exceptions, ...operationalState } = stateObj;
   operationalState.schemaVersion = '0.3.0';
   operationalState.version = '0.3.0';
-  operationalState.frameworkVersion = '2.0.3';
+  operationalState.frameworkVersion = FRAMEWORK_VERSION;
   fssafe.withConfinedAtomicWrite(rootPath, '.gemstack/state.json', (tempFile) => {
     fs.writeFileSync(tempFile, JSON.stringify(operationalState, null, 2) + '\n', 'utf8');
   });

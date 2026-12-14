@@ -128,5 +128,25 @@ module.exports = async (flags) => {
         }
     }
 
+    // External Security Audit Advisory (Trivy + ECC - Read-Only, Zero-Bundle)
+    const trivyReport = fssafe.resolveSafe(targetDir, '.gemstack/security-report.json');
+    if (!fs.existsSync(trivyReport)) {
+        logger.warn('SECURITY_AUDIT_MISSING: No se encontró .gemstack/security-report.json (Trivy). Actualiza Trivy y ECC locales y ejecuta ambas auditorías antes de desplegar.');
+    } else {
+        try {
+            const ageDays = (Date.now() - fs.statSync(trivyReport).mtimeMs) / (1000 * 60 * 60 * 24);
+            if (ageDays > 7) {
+                logger.warn(`SECURITY_AUDIT_STALE: El reporte de Trivy tiene ${Math.floor(ageDays)} días. Actualiza Trivy y ECC locales y vuelve a auditar.`);
+            } else {
+                logger.ok('Reporte de Trivy (.gemstack/security-report.json) reciente detectado.');
+            }
+        } catch (_) {}
+    }
+
+    const csoAuditDoc = fssafe.resolveSafe(targetDir, 'docs/security/latest-security-audit.md');
+    if (!fs.existsSync(csoAuditDoc)) {
+        logger.warn('CSO_ECC_AUDIT_MISSING: No existe docs/security/latest-security-audit.md. Ejecuta /cso junto con ECC (security-reviewer / production-audit).');
+    }
+
     logger.ok('Doctor checks completed.');
 };

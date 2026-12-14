@@ -9,6 +9,7 @@ const doctorCommand = require('../src/commands/doctor');
 const verifyCommand = require('../src/commands/verify');
 const manifestLib = require('../src/lib/manifest');
 const { readState } = require('../src/lib/state');
+const CURRENT_VERSION = require('../package.json').version;
 
 function hashFile(filePath) {
   return crypto.createHash('sha256').update(fs.readFileSync(filePath)).digest('hex');
@@ -151,9 +152,9 @@ Finish tasks
         assert.strictEqual(postHash, preHashes[rel], `Operational file ${rel} must be preserved byte-for-byte`);
       }
 
-      // Verify manifest sanitized and updated to 2.0.3
+      // Verify manifest sanitized and updated to current package version
       const updatedManifest = JSON.parse(fs.readFileSync(path.join(projDir, '.gemstack', 'manifest.json'), 'utf8'));
-      assert.strictEqual(updatedManifest.version, '2.0.3');
+      assert.strictEqual(updatedManifest.version, CURRENT_VERSION);
       for (const entry of updatedManifest.files) {
         assert.strictEqual(manifestLib.isOperationalFile(entry.path), false, `Manifest must not track operational file: ${entry.path}`);
       }
@@ -162,7 +163,7 @@ Finish tasks
       const state = readState(projDir);
       assert.strictEqual(state.schemaVersion, '0.3.0');
       assert.strictEqual(state.version, '0.3.0');
-      assert.strictEqual(state.frameworkVersion, '2.0.3');
+      assert.strictEqual(state.frameworkVersion, CURRENT_VERSION);
       assert.strictEqual(state.current_phase, 'implementation');
       assert.strictEqual(state.activeMilestone, 'MVP-38');
       assert.deepStrictEqual(state.blockers, ['BLOCKER-1']);
@@ -199,9 +200,9 @@ Finish tasks
     assert.strictEqual(postHandoff, preHandoff);
     assert.strictEqual(hashFile(statePath), preStateHash, 'Vektorcast state.json must remain byte-for-byte unchanged after update');
 
-    // Manifest is 2.0.3
+    // Manifest matches current package version
     const manifest = JSON.parse(fs.readFileSync(path.join(projDir, '.gemstack', 'manifest.json'), 'utf8'));
-    assert.strictEqual(manifest.version, '2.0.3');
+    assert.strictEqual(manifest.version, CURRENT_VERSION);
 
     // Verify doctor is strictly read-only
     await doctorCommand({ target: projDir });
@@ -217,7 +218,7 @@ Finish tasks
     const state = readState(projDir);
     assert.strictEqual(state.activeMilestone, 'MVP-38');
     assert.strictEqual(state.schemaVersion, '0.3.0');
-    assert.strictEqual(state.frameworkVersion, '2.0.3');
+    assert.strictEqual(state.frameworkVersion, CURRENT_VERSION);
     assert.strictEqual(hashFile(statePath), preStateHash, 'readState must not mutate state.json on disk');
 
     // First mutating operational command (e.g. state mutation via writeStateAtomic)
@@ -230,7 +231,7 @@ Finish tasks
     const rawSaved = JSON.parse(fs.readFileSync(statePath, 'utf8'));
     assert.strictEqual(rawSaved.schemaVersion, '0.3.0');
     assert.strictEqual(rawSaved.version, '0.3.0');
-    assert.strictEqual(rawSaved.frameworkVersion, '2.0.3');
+    assert.strictEqual(rawSaved.frameworkVersion, CURRENT_VERSION);
     assert.strictEqual(rawSaved.current_phase, 'shipped');
     assert.strictEqual(rawSaved.activeMilestone, 'MVP-38');
     assert.strictEqual(rawSaved.custom_extension_data.foo, 'bar');
