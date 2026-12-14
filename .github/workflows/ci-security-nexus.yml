@@ -29,13 +29,9 @@ jobs:
           fi
 
       - name: Run Trivy FS Security Scan
-        uses: aquasecurity/trivy-action@6c175e9c4083a92bbca2f9724c8a5e33bc2d97a5 # v0.30.0
-        with:
-          scan-type: 'fs'
-          scan-ref: '.'
-          format: 'json'
-          output: 'trivy-results.json'
-          scanners: 'vuln,secret,misconfig'
+        run: |
+          curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /tmp/trivy-bin
+          /tmp/trivy-bin/trivy fs . --scanners vuln,secret,misconfig --format json --output trivy-results.json
 
       - name: Report Telemetry to NEXUS Cloud Run
         if: always() && env.NEXUS_WEBHOOK_URL != '' && env.NEXUS_TELEMETRY_SECRET != ''
