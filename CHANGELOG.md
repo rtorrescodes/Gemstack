@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [v2.1.0] - 2026-12-14
+## [v2.1.1] - 2026-12-14
 
 ### Clarify/Analyze Gates, Stack Presets, 4-Phase CSO Audit & Ecosystem Advisories
 Gemstack 2.1.0 closes the gap between specification and implementation with pre-plan/pre-code quality gates, stack-specific presets, a strict 4-phase read-only security audit, and zero-bundle advisories for Graft, Trivy, and ECC.

@@ -1,15 +1,15 @@
 <div align="center">
   <img src="assets/logo.jpg" alt="Gemstack Logo" width="200" style="border-radius: 20px" />
-  <h1>Gemstack v2.1.0</h1>
+  <h1>Gemstack v2.1.1</h1>
   <p><b>The Local-First Agentic Framework for Spec-Driven Development</b></p>
 
   [![npm version](https://img.shields.io/npm/v/gemstack-ai.svg?style=flat-square)](https://www.npmjs.com/package/gemstack-ai)
-  [![Release](https://img.shields.io/badge/release-v2.1.0-blue.svg?style=flat-square)](https://github.com/rtorrescodes/Gemstack/releases/tag/v2.1.0)
+  [![Release](https://img.shields.io/badge/release-v2.1.1-blue.svg?style=flat-square)](https://github.com/rtorrescodes/Gemstack/releases/tag/v2.1.1)
   [![CI Build](https://img.shields.io/github/actions/workflow/status/rtorrescodes/Gemstack/main-ci.yml?style=flat-square&branch=main)](https://github.com/rtorrescodes/Gemstack/actions)
   [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](https://opensource.org/licenses/MIT)
   [![Security Shield](https://img.shields.io/badge/Security-Architecture%20Gates-green.svg?style=flat-square)](#security-architecture--safety-gates)
 
-> **🛡️ Gemstack v2.1.0** — *Clarify/Analyze Gates, Stack Presets, 4-Phase CSO Audit & Graft/Trivy/ECC Advisory*
+> **🛡️ Gemstack v2.1.1** — *Clarify/Analyze Gates, Stack Presets, 4-Phase CSO Audit & Graft/Trivy/ECC Advisory*
 > **💡 ¿No sabes por dónde empezar o cómo funciona esto?**
 > 👉 [**¡Lee el Manual de Usuario Interactivo (La Guía Definitiva)!**](MANUAL.md) 👈
 </div>
@@ -20,7 +20,7 @@ Gemstack is a zero-dependency, local-first framework designed to supercharge you
 
 Instead of letting AI write code blindly in a chaotic chat window, Gemstack installs a "Brain" directly into your repository. It enforces **Spec-Driven Development (SDD)**, injecting strict rules, autonomous skills, and rigorous security gates into the AI's context.
 
-## ✨ Core Features & Guarantees (v2.1.0)
+## ✨ Core Features & Guarantees (v2.1.1)
 
 - 🧩 **Clarify & Analyze Quality Gates (v2.1.0)**: `/clarify` resolves spec ambiguities before planning, and `/analyze` (`/checklist`) cross-checks `spec.md` ↔ `plan.md` ↔ `tasks.md` ↔ security/constitution rules before writing code.
 - 🧱 **Stack Presets (`--preset`) (v2.1.0)**: Lightweight stack-specific guardrails (`nextjs-supabase`, `node-api`, `python-fastapi`) via `npx gemstack-ai init --preset <name>` or `--list-presets`.
@@ -274,7 +274,7 @@ Gemstack tracks every architectural enhancement through verifiable milestones:
 
 | Version | Milestone & Core Highlights | Canonical Tests | Status |
 | :--- | :--- | :--- | :--- |
-| **`v2.1.0`** | **Clarify/Analyze Gates, Stack Presets & Zero-Bundle Advisories**<br/>• `/clarify` (`gemstack-clarify`) resolves spec ambiguities before planning.<br/>• `/analyze` / `/checklist` (`gemstack-analyze`) cross-checks `spec.md` ↔ `plan.md` ↔ `tasks.md` ↔ security/constitution rules before coding.<br/>• Stack Presets via `--preset` (`nextjs-supabase`, `node-api`, `python-fastapi`) and `--list-presets`.<br/>• `gemstack doctor` & `01-gemstack-core.md` zero-bundle advisories for **Graft**, **Trivy**, and **ECC**.<br/>• Weekly Dependabot + CI/Trivy telemetry template ready. | **222 physical tests / 28 suites** | **Active Production Release** |
+| **`v2.1.1`** | **Clarify/Analyze Gates, Stack Presets & Zero-Bundle Advisories**<br/>• `/clarify` (`gemstack-clarify`) resolves spec ambiguities before planning.<br/>• `/analyze` / `/checklist` (`gemstack-analyze`) cross-checks `spec.md` ↔ `plan.md` ↔ `tasks.md` ↔ security/constitution rules before coding.<br/>• Stack Presets via `--preset` (`nextjs-supabase`, `node-api`, `python-fastapi`) and `--list-presets`.<br/>• `gemstack doctor` & `01-gemstack-core.md` zero-bundle advisories for **Graft**, **Trivy**, and **ECC**.<br/>• Weekly Dependabot + CI/Trivy telemetry template ready. | **222 physical tests / 28 suites** | **Active Production Release** |
 | **`v2.0.4`** | **4-Phase CSO Security Audit & Expanded AppSec Rules**<br/>• Read-only Phases 1–3 with mandatory human stop before minimal one-by-one patching in Phase 4.<br/>• Added explicit rules for Mass Assignment, server-side pricing/quantities/coupons, OTP brute-force, Git history secrets, and AI Agent Prompt Injection.<br/>• `gemstack doctor` advisory for Trivy & ECC security audits. | **219 physical tests / 27 suites** | Superseded by v2.1.0 |
 | **`v2.0.3`** | **Context Budgeting & Task Locality**<br/>• Bounded task context capsules (`.gemstack/task-context/`) and module manifests (`.gemstack/modules/`).<br/>• Schema separation (`schemaVersion` `0.3.0` vs `frameworkVersion`) and non-destructive upgrade matrix. | **219 physical tests / 27 suites** | Superseded by v2.0.4 |
 | **`v2.0.2`** | **Operational Data Preservation & Updater Hardening**<br/>• Strict preservation of operational data (`handoff.md`, `state.json`, `specs/current/**`, `latest-qa.md`, `latest-review.md`, `latest-security-audit.md`).<br/>• Accurate `--dry-run` displaying only files actually eligible for update without false positives.<br/>• Automatic manifest migration recording `v2.0.2` and pruning operational entries.<br/>• Enhanced `gemstack doctor` distinguishing framework files from legacy operational manifest entries.<br/>• Mid-update write failure protection with verified pre-write rollback backups. | **206 physical tests / 24 suites** | Superseded by v2.0.3 |

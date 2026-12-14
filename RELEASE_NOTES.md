@@ -1,6 +1,6 @@
 # Gemstack Release Notes
 
-# Gemstack v2.1.0 — Clarify/Analyze Gates, Stack Presets & Zero-Bundle Ecosystem Advisories
+# Gemstack v2.1.1 — Clarify/Analyze Gates, Stack Presets & Zero-Bundle Ecosystem Advisories
 
 ## Highlights
 - **`/clarify` & `/analyze` (`/checklist`)**: Pre-plan ambiguity resolution and pre-code cross-artifact consistency gates (`spec.md` ↔ `plan.md` ↔ `tasks.md` ↔ constitution/security).
