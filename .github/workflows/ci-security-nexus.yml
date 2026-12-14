@@ -1,0 +1,78 @@
+name: CI, Gemstack & Trivy -> NEXUS Radar
+
+on:
+  push:
+    branches: [main, master, staging]
+  pull_request:
+    branches: [main, master, staging]
+
+jobs:
+  security-and-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run Gemstack Verify (if initialized)
+        id: gemstack
+        run: |
+          if [ -d ".gemstack" ]; then
+            npx gemstack-ai@latest verify || echo "ci_status=failed" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Run Trivy FS Security Scan
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          format: 'json'
+          output: 'trivy-results.json'
+          scanners: 'vuln,secret,misconfig'
+
+      - name: Report Telemetry to NEXUS Cloud Run
+        if: always() && env.NEXUS_WEBHOOK_URL != '' && env.NEXUS_TELEMETRY_SECRET != ''
+        env:
+          NEXUS_WEBHOOK_URL: ${{ secrets.NEXUS_WEBHOOK_URL }}
+          NEXUS_TELEMETRY_SECRET: ${{ secrets.NEXUS_TELEMETRY_SECRET }}
+        run: |
+          node -e '
+          const fs = require("fs");
+          const crypto = require("crypto");
+          let crit = 0, high = 0, med = 0, low = 0;
+          if (fs.existsSync("trivy-results.json")) {
+            const r = JSON.parse(fs.readFileSync("trivy-results.json", "utf8"));
+            for (const res of (r.Results || [])) {
+              for (const v of (res.Vulnerabilities || [])) {
+                const s = (v.Severity || "").toUpperCase();
+                if (s === "CRITICAL") crit++;
+                else if (s === "HIGH") high++;
+                else if (s === "MEDIUM") med++;
+                else if (s === "LOW") low++;
+              }
+            }
+          }
+          const pkg = fs.existsSync("package.json") ? JSON.parse(fs.readFileSync("package.json", "utf8")) : {};
+          const deps = { ...pkg.dependencies, ...pkg.devDependencies };
+          const payload = JSON.stringify({
+            repoName: "${{ github.event.repository.name }}",
+            branch: "${{ github.ref_name }}",
+            commitSha: "${{ github.sha }}",
+            ciStatus: "${{ job.status }}" === "success" ? "passed" : "failed",
+            hasGemstack: fs.existsSync(".gemstack"),
+            hasGraft: Boolean(pkg.scripts && pkg.scripts["graft:sync"]),
+            hasSentry: Object.keys(deps).some(k => k.includes("@sentry")),
+            cloudRunDetected: fs.existsSync("Dockerfile") || fs.existsSync("cloudbuild.yaml"),
+            trivyVulnerabilities: { critical: crit, high: high, medium: med, low: low }
+          });
+          const sig = "sha256=" + crypto.createHmac("sha256", process.env.NEXUS_TELEMETRY_SECRET).update(payload).digest("hex");
+          fetch(process.env.NEXUS_WEBHOOK_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "x-nexus-signature": sig },
+            body: payload
+          }).then(r => { console.log("NEXUS status:", r.status); if (!r.ok) process.exit(1); });
+          '
