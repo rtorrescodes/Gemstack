@@ -6,8 +6,10 @@ Gemstack vincula pseudo-comandos a Skills específicos:
 - `/resume` -> `gemstack-resume`
 - `/office-hours` -> `gemstack-office-hours`
 - `/specify` -> `gemstack-spec`
+- `/clarify` -> `gemstack-clarify`
 - `/plan` -> `gemstack-plan`
 - `/tasks` -> `gemstack-tasks`
+- `/analyze`, `/checklist` -> `gemstack-analyze`
 - `/review` -> `gemstack-review`
 - `/investigate` -> `gemstack-investigate`
 - `/cso`, `/security-*` -> `gemstack-cso`

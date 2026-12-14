@@ -148,5 +148,24 @@ module.exports = async (flags) => {
         logger.warn('CSO_ECC_AUDIT_MISSING: No existe docs/security/latest-security-audit.md. Ejecuta /cso junto con ECC (security-reviewer / production-audit).');
     }
 
+    // External Context Graph Advisory (Graft - Read-Only, Zero-Bundle)
+    const graftDir = fssafe.resolveSafe(targetDir, 'graft');
+    const dotGraftDir = fssafe.resolveSafe(targetDir, '.graft');
+    const activeGraftDir = fs.existsSync(graftDir) ? graftDir : (fs.existsSync(dotGraftDir) ? dotGraftDir : null);
+    if (!activeGraftDir) {
+        logger.warn('GRAFT_CONTEXT_MISSING: No se encontró mapa de contexto Graft (graft/ o .graft/). Actualiza Graft local y ejecuta "npm run graft:sync" para ahorrar tokens y mapear dependencias.');
+    } else {
+        try {
+            const indexFile = path.join(activeGraftDir, 'INDEX.md');
+            const statTarget = fs.existsSync(indexFile) ? indexFile : activeGraftDir;
+            const ageDays = (Date.now() - fs.statSync(statTarget).mtimeMs) / (1000 * 60 * 60 * 24);
+            if (ageDays > 7) {
+                logger.warn(`GRAFT_CONTEXT_STALE: El mapa de Graft tiene ${Math.floor(ageDays)} días. Actualiza Graft local y ejecuta "npm run graft:sync" tras cambios grandes.`);
+            } else {
+                logger.ok('Mapa de contexto Graft reciente detectado.');
+            }
+        } catch (_) {}
+    }
+
     logger.ok('Doctor checks completed.');
 };

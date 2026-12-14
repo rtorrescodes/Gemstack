@@ -47,6 +47,10 @@ module.exports = async (flags) => {
     if (flags.dryRun) {
         logger.ok(`Dry run: Will create ${toCopy.length} files.`);
         if (conflicts.length > 0) logger.warn(`Conflicts found in ${conflicts.length} files. Requires --yes to backup & overwrite.`);
+        if (flags.preset) {
+            const { applyPreset } = require('../lib/presets');
+            applyPreset(targetDir, flags.preset, true);
+        }
         return;
     }
 
@@ -87,6 +91,11 @@ module.exports = async (flags) => {
 
     gitignoreLib.patchGitignore(targetDir, flags.dryRun);
     manifestLib.saveManifest(targetDir, manifest, flags.dryRun);
+
+    if (flags.preset) {
+        const { applyPreset } = require('../lib/presets');
+        applyPreset(targetDir, flags.preset, flags.dryRun);
+    }
     
     // Attempt to install native Git hooks
     if (!flags.dryRun) {

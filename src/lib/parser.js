@@ -14,7 +14,15 @@ module.exports = {
             else if (arg === '--yes') flags.yes = true;
             else if (arg === '--force') flags.force = true;
             else if (arg === '--update') flags.update = true;
+            else if (arg === '--list-presets') flags.listPresets = true;
             else if (arg === '--help' || arg === '-h') flags.help = true;
+            else if (arg === '--preset' && i + 1 < argv.length) {
+                const presetName = argv[++i];
+                if (!presetName || presetName.trim() === '') {
+                    throw new Error('--preset cannot be empty');
+                }
+                flags.preset = presetName.trim();
+            }
             else if (arg === '--sha256' && i + 1 < argv.length) {
                 flags.sha256 = argv[++i];
             }

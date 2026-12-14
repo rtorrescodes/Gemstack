@@ -58,16 +58,16 @@ Cuando un cambio arquitectónico requiere modificar un contrato congelado:
 
 ## 5. Chief Security Officer Virtual (`gemstack-cso`)
 
-Gemstack incluye el skill `gemstack-cso` para auditorías continuas de código asistidas por IA.
+Gemstack incluye el skill `gemstack-cso` para auditorías continuas de código asistidas por IA en **4 fases** (Comprensión → Revisión solo-lectura de 14+ puntos AppSec/DevSec → Informe y parada obligatoria → Parches mínimos uno a uno con test unitario tras aprobación).
 
 Invócalo mediante `/cso` (para una revisión general) o mediante sus sub-comandos:
-1. `/security-idor`: Control de acceso y pertenencia de recursos.
-2. `/security-api`: CORS, Rate Limiting y autenticación.
-3. `/security-deps`: Análisis de dependencias locales (`package.json`, etc.).
-4. `/security-uploads`: Validación rigurosa de magic bytes en archivos recibidos.
+1. `/security-idor`: Control de acceso, `/admin`, RLS y pertenencia de recursos.
+2. `/security-api`: CORS, Rate Limiting, Mass Assignment, CSRF/SSRF y autenticación.
+3. `/security-deps`: Análisis de dependencias locales (`package.json`, Trivy, etc.).
+4. `/security-uploads`: Validación rigurosa de magic bytes, tamaño y ruta en archivos recibidos.
 5. `/security-sql`: Prevención de inyecciones SQL / NoSQL.
-6. `/security-sessions`: Revisión de tokens, JWTs y directivas de cookies.
-7. `/security-webhooks`: Verificación de firmas criptográficas (Stripe, GitHub, etc.).
+6. `/security-sessions`: Revisión de tokens, JWTs, caducidad y brute-force en OTP/login.
+7. `/security-webhooks`: Verificación de firmas criptográficas (Stripe, GitHub, etc.) y precios/cupones en servidor.
 8. `/security-headers`: CSP, HSTS, X-Frame-Options y protección XSS.
 
-**Guardrail CSO:** El CSO puede sugerir correcciones directas en código trivial, pero cualquier cambio en modelos de autenticación, migraciones de base de datos o permisos requiere un Plan de Seguridad formal y aprobación humana explícita.
+**Guardrail CSO y Ecosistema Externo:** Fases 1–3 operan estrictamente en solo lectura sin ejecutar la app ni imprimir valores de secretos. `gemstack doctor` y `/cso` promueven complementar la auditoría con **Trivy** (`.gemstack/security-report.json`) y **ECC** (`security-reviewer` / `production-audit`) actualizados en local, sin empaquetarlos dentro de Gemstack.

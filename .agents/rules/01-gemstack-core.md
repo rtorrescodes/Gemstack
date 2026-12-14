@@ -22,8 +22,11 @@ Si el usuario empieza su mensaje con uno de estos comandos, **NO improvises. DEB
 - `/resume` -> Invoca `gemstack-resume`
 - `/office-hours` -> Invoca `gemstack-office-hours`
 - `/specify` -> Invoca `gemstack-spec`
+- `/clarify` -> Invoca `gemstack-clarify`
 - `/plan` -> Invoca `gemstack-plan`
 - `/tasks` -> Invoca `gemstack-tasks`
+- `/analyze` -> Invoca `gemstack-analyze`
+- `/checklist` -> Invoca `gemstack-analyze`
 - `/review` -> Invoca `gemstack-review`
 - `/investigate` -> Invoca `gemstack-investigate`
 - `/cso` -> Invoca `gemstack-cso`
@@ -64,3 +67,9 @@ Si el usuario interactúa en lenguaje natural sin usar un `/comando` explícito,
    - Si pide revisar seguridad, permisos, tokens o vulnerabilidades, activa `gemstack-cso`.
 6. **Entrega o preparación de release:**
    - Si pide preparar el merge, PR o entrega formal de la feature terminada, activa `gemstack-ship`.
+
+## Herramientas Externas Recomendadas (Zero-Bundle)
+Gemstack no empaqueta estas herramientas para mantenerse ligero, pero **van de la mano** en todo proyecto:
+- **Graft (Ahorro de tokens y grafo AST):** Antes de refactorizar o buscar dependencias/callers, consulta el mapa de Graft en lugar de hacer `grep` ciego. Mantén actualizado tu Graft local y ejecuta `npm run graft:sync` tras cambios importantes.
+- **Trivy (`aquasecurity/trivy`):** Auditoría de CVEs, secretos y Dockerfiles (`npm run security:audit`). Mantén actualizado tu binario/DB local.
+- **ECC (`github.com/affaan-m/ecc`):** Segunda opinión de calidad y seguridad (`security-reviewer`, `production-audit`, `verification-loop`). Mantén actualizado tu plugin/repo local.

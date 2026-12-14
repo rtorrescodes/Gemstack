@@ -21,6 +21,10 @@ No necesitas instalar librerías pesadas. En cualquier proyecto (sea nuevo o uno
 
 ```bash
 npx gemstack-ai init
+# O con un preset específico para tu stack:
+npx gemstack-ai init --preset nextjs-supabase
+# Lista presets disponibles:
+npx gemstack-ai --list-presets
 ```
 
 **¿Qué hace esto?**
@@ -32,11 +36,11 @@ No tocará tu código fuente. Creará silenciosamente carpetas ocultas (`.agents
 
 Para usar Gemstack, no programas directamente. Escribes **especificaciones** en tu chat de IA y dejas que los agentes sigan un proceso ordenado. Así es como se construye una funcionalidad:
 
-### Paso A: Ideación (`/spec`)
+### Paso A: Ideación (`/spec`) y Clarificación (`/clarify`)
 Abre tu chat con la IA (Cursor, Antigravity, Claude) y dile:
 > *"Quiero crear un sistema de login. Ejecuta `/spec`"*
 
-El agente **Product Manager** analizará tu idea, te hará preguntas clave y escribirá un documento Markdown (`specs/current/spec.md`) detallando exactamente cómo debe funcionar, sin escribir ni una línea de código aún.
+El agente **Product Manager** analizará tu idea y escribirá un documento Markdown (`specs/current/spec.md`) detallando cómo debe funcionar, sin escribir ni una línea de código aún. Luego ejecuta **`/clarify`** para resolver huecos de permisos, límites o casos borde antes de diseñar.
 
 ### Paso B: Planificación (`/plan`)
 Una vez que apruebes el Spec, dile a la IA:
@@ -44,11 +48,11 @@ Una vez que apruebes el Spec, dile a la IA:
 
 El agente **Arquitecto** leerá el Spec y decidirá qué archivos hay que crear, qué base de datos usar y cómo estructurarlo técnicamente (`specs/current/plan.md`).
 
-### Paso C: Ejecución (`/tasks`)
+### Paso C: Desglose (`/tasks`) y Validación (`/analyze`)
 Dile a la IA:
 > *"Haz el desglose, `/tasks`"*
 
-Se generará una lista de tareas (`[ ]`, `[/]`, `[x]`). Ahora simplemente dile a la IA: *"Empieza a ejecutar la tarea 1"*. La IA escribirá el código de forma ordenada y controlada.
+Se generará una lista de tareas (`[ ]`, `[/]`, `[x]`). Antes de programar, ejecuta **`/analyze`** para cruzar `spec.md` ↔ `plan.md` ↔ `tasks.md` ↔ reglas de seguridad y confirmar que no falte nada. Después dile: *"Empieza a ejecutar la tarea 1"*.
 
 ---
 
@@ -56,8 +60,10 @@ Se generará una lista de tareas (`[ ]`, `[/]`, `[x]`). Ahora simplemente dile a
 
 Gemstack viene con funcionalidades avanzadas (Skills) que puedes invocar como comandos en tu chat:
 
-### 🛡️ Seguridad Militar (`/cso`)
-Dile a la IA: *"Ejecuta `/cso`"*. El Chief Security Officer auditará tu código. Gemstack tiene leyes estrictas implantadas en su núcleo (AppSec Nivel 2 y DevOps). Si tienes una contraseña expuesta, o tu base de datos es vulnerable a un ataque de fuerza bruta, el agente detendrá todo y te obligará a parcharlo.
+### 🛡️ Seguridad Militar en 4 Fases (`/cso`) + Trivy & ECC
+Dile a la IA: *"Ejecuta `/cso`"*. El Chief Security Officer auditará tu código en **4 fases estrictas**: primero entiende el stack, luego revisa 14+ puntos críticos en **solo lectura** (IDOR/RLS, claves en frontend, precios/cupones en servidor, Mass Assignment, OTP brute-force, Prompt Injection en agentes IA, XSS, SQLi, historial de Git, CORS/Headers/Docker), se detiene para tu aprobación y después aplica parches mínimos uno a uno con pruebas unitarias.
+
+Además, Gemstack trabaja de la mano (sin empaquetarlos para mantenerse ligero) con **Graft** (ahorro de tokens con grafo AST), **Trivy** (CVEs/secretos/Docker) y **ECC** (`security-reviewer` / `production-audit`). `npx gemstack-ai doctor` te avisará si falta alguna auditoría o mapa de contexto.
 
 ### 🪝 Prevención Activa (Git Hooks)
 Gemstack se asegura de que tú, como humano, tampoco cometas errores. Al hacer `npx gemstack-ai init`, se instala un guardián invisible. Si intentas hacer un `git commit` y por error incluiste una llave de Amazon Web Services (AWS) o un archivo `.env`, Gemstack bloqueará el commit en tu terminal y te regañará.

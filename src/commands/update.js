@@ -62,6 +62,10 @@ module.exports = async (flags) => {
             manifest.files = manifestLib.sanitizeManifestFiles(manifest.files);
             manifestLib.saveManifest(targetDir, manifest, flags.dryRun);
         }
+        if (flags.preset) {
+            const { applyPreset } = require('../lib/presets');
+            applyPreset(targetDir, flags.preset, flags.dryRun);
+        }
         logger.ok('Everything is up to date.');
         return;
     }
@@ -99,5 +103,9 @@ module.exports = async (flags) => {
     }
 
     manifestLib.saveManifest(targetDir, manifest, flags.dryRun);
+    if (flags.preset) {
+        const { applyPreset } = require('../lib/presets');
+        applyPreset(targetDir, flags.preset, flags.dryRun);
+    }
     logger.ok('Gemstack update complete.');
 };

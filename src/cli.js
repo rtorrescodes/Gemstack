@@ -20,6 +20,15 @@ const opsCommand = require('./commands/ops');
 async function main() {
     const { command, args, flags } = parser.parse(process.argv);
 
+    if (flags.listPresets) {
+        const { listPresets } = require('./lib/presets');
+        console.log('Available stack presets:');
+        for (const p of listPresets()) {
+            console.log(`  - ${p.id}: ${p.title} (${p.description})`);
+        }
+        return;
+    }
+
     if (flags.help || command === 'help') {
         console.log(`Gemstack CLI
 Commands:
@@ -47,8 +56,10 @@ Options:
   --dry-run   Show changes without writing
   --yes       Skip confirmations
   --force     Force overwrite
-  --target    Specify target directory
-  --run-tests Run test suite during verify`);
+  --target       Specify target directory
+  --preset       Apply a stack preset (nextjs-supabase, node-api, python-fastapi)
+  --list-presets List available stack presets
+  --run-tests    Run test suite during verify`);
         return;
     }
 

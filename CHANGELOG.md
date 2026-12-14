@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v2.1.0] - 2026-12-14
+
+### Clarify/Analyze Gates, Stack Presets, 4-Phase CSO Audit & Ecosystem Advisories
+Gemstack 2.1.0 closes the gap between specification and implementation with pre-plan/pre-code quality gates, stack-specific presets, a strict 4-phase read-only security audit, and zero-bundle advisories for Graft, Trivy, and ECC.
+
+### Features & Enhancements
+- **Clarify & Analyze Quality Gates (`.agents/skills/gemstack-clarify/`, `.agents/skills/gemstack-analyze/`)**:
+  - `/clarify`: Resolves spec ambiguities (permissions, limits, edge cases, privacy) before `/plan` and folds decisions into `specs/current/spec.md`.
+  - `/analyze` (`/checklist`): Read-only cross-artifact check (`spec.md` ↔ `plan.md` ↔ `tasks.md` ↔ `02-gemstack-constitution.md` & `03-gemstack-security.md`) before writing code.
+- **Stack Presets (`src/lib/presets.js`, `src/cli.js`, `src/commands/init.js`, `src/commands/update.js`)**:
+  - Added `--preset <name>` (`nextjs-supabase`, `node-api`, `python-fastapi`) and `--list-presets` to generate `.agents/rules/05-stack-preset.md` without bloating the core.
+- **4-Phase `/cso` Audit & Expanded AppSec Rules (`gemstack-cso/SKILL.md`, `03-gemstack-security.md`)**:
+  - Enforced read-only Phases 1–3 (no app execution, no exploit runs, no secret value printing, mandatory stop before patching) and Phase 4 minimal one-by-one fixes with unit tests and manual action checklists.
+  - Added explicit rules for Mass Assignment, server-side pricing/quantities/coupons, OTP/login brute-force protection, Git history secret scanning, and AI Agent Prompt Injection / least privilege.
+- **Zero-Bundle Ecosystem Advisories (`src/commands/doctor.js`, `01-gemstack-core.md`)**:
+  - `gemstack doctor` checks for fresh **Graft** context maps (`graft/` or `.graft/`), **Trivy** reports (`.gemstack/security-report.json`), and **CSO/ECC** audits (`docs/security/latest-security-audit.md`), reminding developers to keep local Graft, Trivy, and ECC updated.
+
 ## [v2.0.3] - 2026-09-27
 
 ### Context Budgeting & Task Locality
