@@ -52,7 +52,7 @@ Para cada punto aplicable reporta: **Estado** (`VULNERABLE` / `OK` / `NO APLICA`
 10. **Prompt Injection (IA):** si hay chat/agente IA, ¿el servidor impone permisos mínimos en código (nunca solo en el prompt) y pide confirmación humana para descuentos, reembolsos o acciones de riesgo?
 11. **XSS:** ¿texto de usuario (nombre, bio, comentarios, mensajes) se renderiza como HTML sin escapar (`dangerouslySetInnerHTML`, `innerHTML`, `v-html`)?
 12. **Subida de archivos:** ¿el servidor valida extensión permitida, tipo real (magic bytes), tamaño máximo, renombra el archivo y lo guarda fuera de rutas ejecutables?
-13. **`.env` y secretos en Git:** revisa `.gitignore` y **todo el historial de Git** buscando `.env`, claves o contraseñas (nunca muestres el valor; si se publicó, indica rotación obligatoria).
+13. **`.env` y secretos en Git:** revisa `.gitignore` y **todo el historial de Git** buscando `.env`, claves o contraseñas (usa `gitleaks` si está disponible; nunca muestres el valor; si se publicó, indica rotación obligatoria).
 14. **Inyección SQL:** ¿alguna consulta (buscadores, filtros, `ORDER BY`) concatena texto del usuario en lugar de usar ORM o parámetros?
 15. **Infraestructura, CSRF/SSRF, CORS y Headers (DevSec):** revisa políticas CORS (`*` en APIs privadas), Rate Limiting, CSRF/SSRF, Security Headers (`CSP`, `HSTS`, `X-Powered-By`) y configuración de `Dockerfile`/CI/CD (ejecuta análisis estático como Trivy si está disponible, sin levantar la app).
 
@@ -66,14 +66,20 @@ Para cada punto aplicable reporta: **Estado** (`VULNERABLE` / `OK` / `NO APLICA`
 
 ---
 
-## Auditorías Complementarias Recomendadas (Trivy + ECC)
+## Auditorías Complementarias Recomendadas (Trivy + Gitleaks + Semgrep + ECC)
 La seguridad es #1. Gemstack CSO no reemplaza ni empaqueta herramientas externas pesadas, pero **va de la mano** con:
 - **Trivy (`aquasecurity/trivy`):** Para vulnerabilidades en dependencias, secretos y Dockerfiles/IaC (guardando `.gemstack/security-report.json`).
+- **Gitleaks (`gitleaks/gitleaks`):** Para escaneo profundo de secretos en todo el historial de Git y commits (`gitleaks detect --source . --no-banner`).
+- **Semgrep (`semgrep/semgrep`):** Para análisis estático (SAST) determinista basado en AST (`semgrep scan --config auto`).
 - **ECC (`github.com/affaan-m/ecc`):** Ejecuta sus habilidades/agentes complementarios (`security-reviewer`, `production-audit`, `verification-loop`) como segunda opinión independiente.
 
 Antes de dar por cerrada una auditoría o deploy:
-1. Verifica si existen actualizaciones locales de **Trivy** y **ECC** (ej. actualizar binario/DB de Trivy o `git pull` / actualizar plugin de ECC si está instalado en local).
-2. Comprueba si ya se corrieron ambas auditorías en el proyecto; si falta alguna o el reporte tiene más de 7 días, **avisa explícitamente al usuario** y promueve ejecutarlas.
+1. Verifica si existen actualizaciones locales de **Trivy**, **Gitleaks**, **Semgrep** y **ECC** (ej. actualizar binario/DB o `git pull` / actualizar plugin si está instalado en local).
+2. Comprueba si ya se corrieron estas auditorías en el proyecto; si falta alguna o el reporte tiene más de 7 días, **avisa explícitamente al usuario** y promueve ejecutarlas.
+
+### Pentesting Dinámico Opcional (DAST: Strix o Shannon)
+- **Strix** o **Shannon** (elegir uno, no ambos) **NO** forman parte de las Fases 1–3 de solo lectura.
+- Solo deben ejecutarse **bajo demanda explícita del usuario**, contra un entorno aislado (**staging/sandbox**, nunca producción) y tras aprobar el riesgo de pruebas activas de explotación.
 
 ---
 
